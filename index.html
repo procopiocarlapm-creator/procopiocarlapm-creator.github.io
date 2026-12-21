@@ -180,6 +180,20 @@ section{padding:clamp(48px,8vw,96px) 0}
 .about h2{font:500 clamp(30px,4.4vw,48px)/1.1 var(--serif);text-wrap:balance;margin:12px 0 18px}
 .about p+p{margin-top:14px}
 /* concept strip + section */
+
+.snaps{margin-top:clamp(28px,4vw,48px)}
+.snaps h3{margin:0 0 6px}
+.snaps .lead{margin:0 0 20px;color:var(--ink-2)}
+.snap{margin:0}
+.snap .frame{border:2px solid var(--ink);border-radius:20px;overflow:hidden;background:#f8f9fa;box-shadow:5px 5px 0 var(--ink)}
+.snap img{display:block;width:100%;height:auto}
+.snap figcaption{font-size:.95rem;color:var(--ink-2);margin:14px 4px 0;line-height:1.5}
+.snap figcaption b{color:var(--ink)}
+.snap-grid{display:grid;gap:clamp(22px,3vw,36px);margin-top:clamp(26px,3.5vw,40px)}
+.snap-grid.two{grid-template-columns:repeat(2,1fr)}
+.snap-grid.phones{grid-template-columns:repeat(2,minmax(0,300px));justify-content:center}
+.snap-grid.phones .frame{border-radius:28px}
+@media (max-width:760px){.snap-grid.two{grid-template-columns:1fr}.snap-grid.phones{grid-template-columns:repeat(2,1fr);gap:16px}}
 .case-wrap.c4{background:var(--cream)}
 .concept-strip{display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center;margin-top:26px;padding:22px 26px;background:var(--paper);border:2px dashed var(--ink);border-radius:26px;text-decoration:none;color:inherit;transition:transform .25s,background .25s}
 .concept-strip:hover{transform:translateY(-3px);background:var(--gold-soft)}
@@ -522,7 +536,7 @@ footer{padding:28px 0 44px;font-size:14px;color:var(--ink-2)}
       <div class="rv">
         <h3>What I have done so far</h3>
         <ol class="steps">
-          <li><div><b>Chose the customer.</b> Texas builders closing roughly 10 to 100 homes a year, starting in Austin.</div></li>
+          <li><div><b>Chose the customer.</b> Builders closing roughly 10 to 100 homes a year.</div></li>
           <li><div><b>Interviewed the people who live with the problem.</b> I run discovery calls with a homebuilder and a warranty provider, keeping every question tied to what shapes the tool.</div></li>
           <li><div><b>Checked the market.</b> I mapped the gaps in existing tools and sized the market against my target builders.</div></li>
           <li><div><b>Wrote it down.</b> Positioning and messaging to test in interviews, a PRD, and companion design and technical plans, with a decision log.</div></li>
@@ -533,6 +547,24 @@ footer{padding:28px 0 44px;font-size:14px;color:var(--ink-2)}
         <span class="eyebrow">Two decisions</span>
         <h4>Meet people where they already work</h4>
         <p>Homeowners send requests by text or email, so there is no new app to adopt. In version 1, communication runs builder to subcontractor only: subcontractors send questions through the builder's office instead of contacting homeowners directly.</p>
+      </div>
+    </div>
+    <div class="snaps rv">
+      <h3>Snapshots from the first prototype</h3>
+      <p class="lead">Screens from the working prototype, covering the builder, the homeowner and the subcontractor. Every name, address and number is made up, and nothing is actually sent.</p>
+      <figure class="snap"><div class="frame"><img src="snap-queue.webp" loading="lazy" width="1400" height="1050" alt="Builder queue screen listing six open warranty requests, with a possible emergency and a possible formal notice pinned at the top"></div>
+        <figcaption><b>Builder queue.</b> Anything that looks like an emergency or a formal notice stays pinned at the top until a person acknowledges it.</figcaption></figure>
+      <div class="snap-grid">
+        <figure class="snap"><div class="frame"><img src="snap-request.webp" loading="lazy" width="1400" height="1148" alt="Request screen showing what the homeowner sent, the suggested urgency and trade, and a list of plumbing companies with license status"></div>
+          <figcaption><b>One request.</b> The tool suggests urgency, who is responsible and which trade to send. A person decides, and expired licenses show in red.</figcaption></figure>
+        <figure class="snap" style="max-width:820px;margin-inline:auto;width:100%"><div class="frame"><img src="snap-workorder.webp" loading="lazy" width="1100" height="696" alt="Work order preview showing exactly what the subcontractor will receive, with a Send work order button"></div>
+          <figcaption><b>Work order preview.</b> The builder sees exactly what the subcontractor will get before anything goes out.</figcaption></figure>
+      </div>
+      <div class="snap-grid phones">
+        <figure class="snap"><div class="frame"><img src="snap-homeowner.webp" loading="lazy" width="520" height="1125" alt="Phone view of a homeowner email asking three quick questions about a ceiling leak"></div>
+          <figcaption><b>Homeowner.</b> Plain emails. No login and no new app.</figcaption></figure>
+        <figure class="snap"><div class="frame"><img src="snap-subcontractor.webp" loading="lazy" width="520" height="1125" alt="Phone view of a subcontractor job link with an emergency tag, job details and Accept or Decline buttons"></div>
+          <figcaption><b>Subcontractor.</b> One link, no login. Accept, decline, or message the builder's office.</figcaption></figure>
       </div>
     </div>
   </div>
