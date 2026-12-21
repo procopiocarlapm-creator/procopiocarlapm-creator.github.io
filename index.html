@@ -288,17 +288,12 @@ footer{padding:28px 0 44px;font-size:14px;color:var(--ink-2)}
 .about-fig{max-width:720px;margin:8px auto 40px;border:2px solid var(--ink);border-radius:28px;overflow:hidden;box-shadow:6px 6px 0 var(--ink)}
 
 .about-fig{max-width:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important;margin:6px auto 34px!important}
-.avatar{position:relative;width:min(640px,100%);margin:0 auto;aspect-ratio:804/540;cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-mask-image:linear-gradient(to bottom,#000 84%,transparent 100%);mask-image:linear-gradient(to bottom,#000 84%,transparent 100%);border-radius:12px}
-.avatar:focus-visible{outline:3px solid var(--terra);outline-offset:4px}
-.avatar img,.avatar canvas{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none;pointer-events:none}
-.av-head{transform-origin:50% 81.5%;will-change:transform}
-.av-still,.av-wave{transition:opacity .18s linear}
-.av-wave{opacity:0}
-.avatar.waving .av-wave{opacity:1}
-.avatar.waving .av-head,.avatar.waving .av-body{opacity:0}
-.av-hint{position:absolute;right:4%;top:6%;font-family:Caveat,cursive;font-size:1.35rem;color:var(--ink,#3a2230);background:#fff6e9;border:2px solid var(--ink,#3a2230);border-radius:999px;padding:2px 14px;box-shadow:3px 3px 0 var(--ink,#3a2230);transform:rotate(3deg);transition:opacity .3s;pointer-events:none}
-.avatar.used .av-hint,.avatar.waving .av-hint{opacity:0}
-@media (prefers-reduced-motion:reduce){.av-hint{display:none}}
+.avatar{position:relative;width:min(640px,100%);margin:0 auto;aspect-ratio:804/540;-webkit-mask-image:linear-gradient(to bottom,#000 84%,transparent 100%);mask-image:linear-gradient(to bottom,#000 84%,transparent 100%)}
+.avatar img{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.av-eye{position:absolute;aspect-ratio:1;overflow:hidden;pointer-events:none;-webkit-mask-size:100% 100%;mask-size:100% 100%}
+.av-eye img{inset:auto;left:0;top:0;will-change:transform}
+.av-eye.l{left:36.474%;top:35.972%;width:6.53%;-webkit-mask-image:url(eyemask-L.webp);mask-image:url(eyemask-L.webp)}
+.av-eye.r{left:50.466%;top:33.75%;width:6.343%;-webkit-mask-image:url(eyemask-R.webp);mask-image:url(eyemask-R.webp)}
 </style>
 </head>
 <body>
@@ -617,7 +612,7 @@ footer{padding:28px 0 44px;font-size:14px;color:var(--ink-2)}
       <li class="stop"><i aria-hidden="true"></i><span class="yr">2023</span><span class="what">Product manager, EdTech</span></li>
       <li class="stop"><i aria-hidden="true"></i><span class="yr">2024</span><span class="what">Product manager, Google through Cognizant</span></li>
     </ol>
-    <figure class="about-fig rv"><div class="avatar" id="avatar" role="button" tabindex="0" aria-label="Illustrated portrait of Carla. Press to make her wave."><img class="av-body" src="av-body.webp" alt="" width="804" height="540"><img class="av-head" src="av-head.webp" alt="" aria-hidden="true" width="804" height="540"><canvas class="av-wave" width="804" height="540" aria-hidden="true"></canvas><span class="av-hint" aria-hidden="true">click to say hi</span></div></figure>
+    <figure class="about-fig rv"><div class="avatar" id="avatar" role="img" aria-label="Illustrated portrait of Carla, whose eyes follow your cursor"><img src="av-still.webp" alt="" width="804" height="540"><span class="av-eye l"><img src="iris-L.webp" alt="" width="70" height="70"></span><span class="av-eye r"><img src="iris-R.webp" alt="" width="68" height="68"></span></div></figure>
     <div class="about-grid">
       <div>
         <p>I started my career as a hospice therapist, designing personalized care for patients and managing their care plans. It taught me to read people, and one lesson I still use every day: almost everything people say is a symptom of a deeper need.</p>
@@ -701,52 +696,22 @@ footer{padding:28px 0 44px;font-size:14px;color:var(--ink-2)}
 <script>
 (function(){
   var av=document.getElementById('avatar'); if(!av) return;
-  var head=av.querySelector('.av-head'), cv=av.querySelector('.av-wave'), ctx=cv.getContext('2d');
-  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(reduce){ var h=av.querySelector('.av-hint'); if(h) h.remove(); }
-  var N=39, FPS=12, frames=[], loaded=0, loading=false, waving=false, visible=false;
-  function load(){
-    if(loading) return; loading=true;
-    for(var i=0;i<N;i++){ (function(i){ var im=new Image(); im.decoding='async';
-      im.onload=function(){loaded++}; im.src='wave/w'+(i<10?'0':'')+i+'.webp'; frames[i]=im; })(i); }
-  }
-  if('IntersectionObserver' in window){
-    new IntersectionObserver(function(es){ visible=es[0].isIntersecting; if(visible&&!reduce) load(); },{rootMargin:'300px'}).observe(av);
-  } else { visible=true; if(!reduce) load(); }
-  function wave(){
-    if(reduce||waving) return;
-    load(); av.classList.add('used');
-    if(loaded<N){ return; } // not ready yet: ignore rather than stutter
-    waving=true; var start=null;
-    ctx.clearRect(0,0,cv.width,cv.height); ctx.drawImage(frames[0],0,0);
-    av.classList.add('waving');
-    function step(ts){
-      if(start===null) start=ts;
-      var i=Math.floor((ts-start)/1000*FPS);
-      if(i>=N){ av.classList.remove('waving'); setTimeout(function(){waving=false; ctx.clearRect(0,0,cv.width,cv.height)},220); return; }
-      ctx.clearRect(0,0,cv.width,cv.height); ctx.drawImage(frames[i],0,0);
-      requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
-  }
-  av.addEventListener('click',wave);
-  av.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); wave(); } });
-  if(reduce) return;
-  var tx=0,ty=0,x=0,y=0,last=0,t0=performance.now();
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var eyes=[].map.call(av.querySelectorAll('.av-eye'),function(el){return {el:el,img:el.querySelector('img'),box:el.classList.contains('l')?70:68}});
+  var MX=5,MY=2.6; // max iris travel in source px
+  var tx=0,ty=0,x=0,y=0,last=0,t0=performance.now(),visible=true;
   function clamp(v){return Math.max(-1,Math.min(1,v))}
+  if('IntersectionObserver' in window) new IntersectionObserver(function(es){visible=es[0].isIntersecting}).observe(av);
   window.addEventListener('pointermove',function(e){
     if(e.pointerType&&e.pointerType!=='mouse') return;
-    if(!visible||waving) return;
-    var r=av.getBoundingClientRect();
-    var cx=r.left+r.width/2, cy=r.top+r.height*.38;
-    tx=clamp((e.clientX-cx)/(innerWidth*.45)); ty=clamp((e.clientY-cy)/(innerHeight*.45)); last=performance.now();
+    var r=av.getBoundingClientRect(), cx=r.left+r.width*.5, cy=r.top+r.height*.38;
+    tx=clamp((e.clientX-cx)/(innerWidth*.35)); ty=clamp((e.clientY-cy)/(innerHeight*.35)); last=performance.now();
   },{passive:true});
   function frame(now){
     if(visible){
-      if(waving){ tx=0; ty=0; last=0; }
-      else if(now-last>3500){ var t=(now-t0)/1000; tx=Math.sin(t*.7)*.35; ty=Math.sin(t*.5+1)*.12; }
-      x+=(tx-x)*.12; y+=(ty-y)*.12;
-      head.style.transform='translate('+(x*1.6).toFixed(2)+'%,'+(y*1.2).toFixed(2)+'%) rotate('+(x*6).toFixed(2)+'deg)';
+      if(now-last>3500){ var t=(now-t0)/1000; tx=Math.sin(t*.6)*.45; ty=Math.sin(t*.45+1)*.2; }
+      x+=(tx-x)*.18; y+=(ty-y)*.18;
+      eyes.forEach(function(o){ o.img.style.transform='translate('+(x*MX/o.box*100).toFixed(2)+'%,'+(y*MY/o.box*100).toFixed(2)+'%)'; });
     }
     requestAnimationFrame(frame);
   }
