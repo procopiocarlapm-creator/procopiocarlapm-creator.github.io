@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Carla Procopio | Product Manager</title>
-<meta name="claude:search" content="Personal portfolio website for a product manager. Warm cream and terracotta design with a cartoon avatar, three case studies, a side concept with an embedded video walkthrough, an about section and contact links. Also known as a PM portfolio or personal site.">
 <meta name="description" content="Carla Procopio is a product manager who builds human-in-the-loop AI for work that can't afford a miss. Case studies in healthcare AI, travel, and warranty logistics.">
 <meta property="og:title" content="Carla Procopio | Product Manager">
 <meta property="og:description" content="Human-in-the-loop AI for work that can't afford a miss. Three case studies.">
@@ -299,15 +298,6 @@ footer{padding:28px 0 44px;font-size:14px;color:var(--ink-2)}
 @keyframes csph{0%{opacity:0;transform:translateY(6px)}4%,30%{opacity:1;transform:none}34%,100%{opacity:0;transform:translateY(-4px)}}
 @media (prefers-reduced-motion:reduce){.cs *{animation:none!important}.cs .t1{opacity:1!important}}
 
-.about-fig{max-width:720px;margin:8px auto 40px;border:2px solid var(--ink);border-radius:28px;overflow:hidden;box-shadow:6px 6px 0 var(--ink)}
-
-.about-fig{max-width:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important;margin:6px auto 34px!important}
-.avatar{position:relative;width:min(640px,100%);margin:0 auto;aspect-ratio:804/540;-webkit-mask-image:linear-gradient(to bottom,#000 84%,transparent 100%);mask-image:linear-gradient(to bottom,#000 84%,transparent 100%)}
-.avatar img{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none;pointer-events:none}
-.av-eye{position:absolute;aspect-ratio:1;overflow:hidden;pointer-events:none;-webkit-mask-size:100% 100%;mask-size:100% 100%}
-.av-eye img{inset:auto;left:0;top:0;will-change:transform}
-.av-eye.l{left:36.474%;top:35.972%;width:6.53%;-webkit-mask-image:url(eyemask-L.webp);mask-image:url(eyemask-L.webp)}
-.av-eye.r{left:50.466%;top:33.75%;width:6.343%;-webkit-mask-image:url(eyemask-R.webp);mask-image:url(eyemask-R.webp)}
 
 /* polish pass */
 .nw{white-space:nowrap}
@@ -317,19 +307,101 @@ footer{padding:28px 0 44px;font-size:14px;color:var(--ink-2)}
 .about .job .when,.about .edu h3,.about .eyebrow{color:#96361f}
 .snaps{max-width:880px}
 .snaps h3{font:500 28px/1.2 var(--serif)}
-.avatar{width:min(440px,100%)}
 @media (max-width:860px){.portrait-col{width:min(54%,220px);margin-bottom:28px}.note{font-size:20px;padding:6px 10px}}
 .card{position:relative}
 .card a.more::after{content:"";position:absolute;inset:0}
-.spark{animation:none}
-.mark .head{animation:none}
-@media (hover:hover){.mark:hover .head{animation:sway .9s ease-in-out infinite}}
 @media (hover:none){.btn:hover,.card:hover,.concept-strip:hover{transform:none}.btn:hover{box-shadow:none}.card:hover{box-shadow:6px 6px 0 var(--ink)}}
 .btn{transition:transform .16s cubic-bezier(.23,1,.32,1),box-shadow .2s,background .2s}
 .btn:active{transform:scale(.97);box-shadow:none}
 .card:active{transform:scale(.99)}
 @media (prefers-reduced-motion:reduce){.mark .head,.mark:hover .head{animation:none}.btn{transition:none}.btn:active,.card:active{transform:none}}
 .measures{margin:14px 0 0;padding-left:1.2em;list-style:disc;display:grid;gap:8px}
+
+/* motion pass */
+.progress{position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--terra);transform-origin:0 50%;transform:scaleX(0)}
+nav a.on{background:var(--gold-soft);color:var(--ink)}
+@media (prefers-reduced-motion:no-preference){
+  @keyframes rise{from{opacity:0;translate:0 18px}}
+  @keyframes fromleft{from{opacity:0;translate:-28px 0}}
+  @keyframes popin{from{opacity:0;scale:.6}}
+  @keyframes draw{from{stroke-dashoffset:1}}
+  @keyframes wipe{from{clip-path:inset(0 100% 0 0)}}
+  @keyframes ring{0%{box-shadow:0 0 0 0 rgba(214,69,61,.55)}100%{box-shadow:0 0 0 14px rgba(214,69,61,0)}}
+  .js .hero-grid>div:first-child>*{animation:rise .6s cubic-bezier(.23,1,.32,1) backwards}
+  .js .hero h1{animation-delay:.08s}.js .hero .lede{animation-delay:.18s}.js .hero .actions{animation-delay:.28s}
+  .js .hero .chips-row{animation:none}
+  .js .hero .sticker{animation:popin .4s cubic-bezier(.23,1,.32,1) backwards;animation-delay:.42s}
+  .js .hero .sticker:nth-child(2){animation-delay:.5s}.js .hero .sticker:nth-child(3){animation-delay:.58s}
+  .js .hero h1 em svg path{stroke-dasharray:1;animation:draw .8s .7s cubic-bezier(.77,0,.175,1) backwards}
+  .js .portrait-col{animation:rise .7s .15s cubic-bezier(.23,1,.32,1) backwards}
+  .js .note{animation:popin .4s 1s cubic-bezier(.23,1,.32,1) backwards}
+  .js .cards .card.in{animation:rise .6s cubic-bezier(.23,1,.32,1) backwards}
+  .js .cards .card.in:nth-child(2),.js .how li.in:nth-child(2){animation-delay:.09s}
+  .js .cards .card.in:nth-child(3),.js .how li.in:nth-child(3){animation-delay:.16s}
+  .js .how li.in:nth-child(4){animation-delay:.22s}
+  .js .rv.in .steps li,.js .rv.in .measures li{animation:rise .5s cubic-bezier(.23,1,.32,1) backwards}
+  .js .rv.in li:nth-child(2){animation-delay:.07s}.js .rv.in li:nth-child(3){animation-delay:.13s}.js .rv.in li:nth-child(4){animation-delay:.18s}.js .rv.in li:nth-child(5){animation-delay:.22s}
+  .js .viz.in .col:not(.hot) .tk{animation:rise .45s cubic-bezier(.23,1,.32,1) backwards}
+  .js .viz.in .col:not(.hot) .tk:nth-of-type(2){animation-delay:.1s}.js .viz.in .col:not(.hot) .tk:nth-of-type(3){animation-delay:.18s}
+  .js .viz.in .arrow{animation:popin .4s .7s backwards}
+  .js .viz.in .col.hot .tk{animation:fromleft .6s .95s cubic-bezier(.23,1,.32,1) backwards,ring 1s 1.6s ease-out 2}
+  .js .viz.in .col.hot .lab.fda{animation:popin .4s 1.5s cubic-bezier(.23,1,.32,1) backwards}
+  .js .journey.in::before{animation:wipe 1.1s cubic-bezier(.77,0,.175,1) backwards}
+  .js .journey.in .stop i{animation:popin .45s cubic-bezier(.23,1,.32,1) backwards}
+  .js .journey.in .stop:nth-child(2) i{animation-delay:.3s}.js .journey.in .stop:nth-child(3) i{animation-delay:.6s}.js .journey.in .stop:nth-child(4) i{animation-delay:.9s}
+  .snap .frame{transition:translate .25s cubic-bezier(.23,1,.32,1)}
+  @media (hover:hover){.snap .frame:hover{translate:0 -4px}}
+}
+
+@media (prefers-reduced-motion:no-preference){
+  @keyframes rise{from{opacity:0;translate:0 18px}}
+  .js .glance.in>div,.js .journey.in .stop span,.js .snap-grid .snap,.js .sec-head.in>*{animation:rise .55s cubic-bezier(.23,1,.32,1) backwards}
+  .js .glance.in>div:nth-child(2),.js .sec-head.in>*:nth-child(2){animation-delay:.1s}
+  .js .glance.in>div:nth-child(3){animation-delay:.2s}
+  .js .journey.in .stop:nth-child(2) span{animation-delay:.3s}.js .journey.in .stop:nth-child(3) span{animation-delay:.6s}.js .journey.in .stop:nth-child(4) span{animation-delay:.9s}
+  .js .snaps:not(.in) .snap{animation:none}
+  .js .case-head .case-num b,.js .case-head .chip{transition:scale .4s cubic-bezier(.23,1,.32,1),opacity .4s}
+  .js .case-head:not(.seen) .case-num b,.js .case-head:not(.seen) .chip{scale:.6;opacity:0}
+  .js .case-head .chip:nth-child(2){transition-delay:.07s}.js .case-head .chip:nth-child(3){transition-delay:.14s}.js .case-head .chip:nth-child(4){transition-delay:.21s}
+  .js .job,.js .contact .wrap>*{transition:opacity .55s cubic-bezier(.23,1,.32,1),translate .55s cubic-bezier(.23,1,.32,1)}
+  .js .job:not(.seen),.js .contact .wrap:not(.seen)>*{opacity:0;translate:0 18px}
+  .js .contact .wrap>*:nth-child(2){transition-delay:.1s}.js .contact .wrap>*:nth-child(3){transition-delay:.2s}
+  .contact .blob{animation:drift 9s ease-in-out infinite alternate}
+  .contact .blob.two{animation-duration:7s;animation-delay:-3s}
+  @keyframes drift{to{translate:-18px -14px}}
+  .card .ico,a.more span,.concept-strip .go span,.concept-strip .ico{display:inline-grid;transition:translate .2s cubic-bezier(.23,1,.32,1),rotate .2s cubic-bezier(.23,1,.32,1)}
+  @media (hover:hover){.card:hover .ico,.concept-strip:hover .ico{rotate:-8deg}.card:hover a.more span,.concept-strip:hover .go span{translate:5px 0}}
+}
+
+/* hero game */
+.game{position:relative;margin:28px 0 0;padding:16px;background:var(--white);border:2px solid var(--ink);border-radius:20px;box-shadow:5px 5px 0 var(--ink);font-family:var(--sans)}
+.g-head{display:flex;justify-content:space-between;gap:10px;align-items:baseline;font-size:15px}
+.g-count{font-size:12px;color:var(--ink-2)}
+.g-track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:12px 0;padding:0;list-style:none}
+.g-track li{border-top:6px solid var(--line,#e8d9c6);border-radius:3px;padding-top:4px;font-size:11px;font-weight:600;color:var(--ink-2);transition:border-color .3s}
+.g-track li.now{border-color:var(--gold);color:var(--ink)}
+.g-track li.done{border-color:var(--terra);color:var(--ink)}
+.g-q{margin:0 0 10px;font-size:15px;line-height:1.45;font-weight:600;outline:none}
+.g-opts{display:grid;gap:8px}
+.g-opts button{min-height:44px;padding:9px 12px;text-align:left;font:500 14px/1.35 var(--sans);color:var(--ink);background:var(--paper);border:1.5px solid var(--ink);border-radius:12px;cursor:pointer;transition:transform .16s cubic-bezier(.23,1,.32,1),background .2s}
+.g-opts button:active{transform:scale(.97)}
+.g-opts button.right{background:var(--sage-soft);font-weight:700}
+.g-opts button.wrong{background:var(--terra-soft);opacity:.75}
+.g-opts button:disabled{cursor:default;color:var(--ink)}
+@media (hover:hover){.g-opts button:not(:disabled):hover{background:var(--gold-soft)}}
+.g-msg{min-height:2.9em;margin:10px 0 0;font-size:13.5px;line-height:1.45;color:var(--ink-2)}
+.g-next{margin-top:8px;min-height:40px;padding:8px 18px;font:700 14px/1 var(--sans);color:var(--white);background:var(--terra);border:0;border-radius:999px;cursor:pointer}
+.g-next[hidden]{display:none}
+.g-bit{position:absolute;left:50%;top:40%;width:9px;height:9px;border-radius:2px;pointer-events:none}
+@media (prefers-reduced-motion:no-preference){
+  .g-body.in{animation:screen .35s cubic-bezier(.23,1,.32,1)}
+  .g-opts button.right{animation:g-pop .35s ease-out}
+  .g-opts button.wrong{animation:g-shake .35s ease-in-out}
+  @keyframes screen{from{opacity:0;translate:0 8px}}
+  @keyframes g-pop{50%{scale:1.03}}
+  @keyframes g-shake{25%{translate:-6px 0}75%{translate:6px 0}}
+}
+@media (max-width:360px){nav a{padding:10px 7px}.top-in{gap:6px}}
 </style>
 </head>
 <body>
@@ -357,16 +429,27 @@ footer{padding:28px 0 44px;font-size:14px;color:var(--ink-2)}
   <div class="hero-grid">
     <div>
       <span class="hello"><b aria-hidden="true"></b>Hi, I'm Carla. I'm a product manager.</span>
-      <h1>I build <span class="nw">human-in-the-loop</span> AI for work that <em>can't afford a miss.<svg viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9 C 40 1, 70 13, 110 6 S 190 2, 230 8 S 280 10, 298 4" fill="none" stroke="#f2b134" stroke-width="5" stroke-linecap="round"/></svg></em></h1>
+      <h1>I build <span class="nw">human-in-the-loop</span> AI for work that <em>can't afford a miss.<svg viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 9 C 40 1, 70 13, 110 6 S 190 2, 230 8 S 280 10, 298 4" fill="none" stroke="#f2b134" stroke-width="5" stroke-linecap="round"/></svg></em></h1>
       <p class="lede">I start with the person doing the work, find the real problem, and build the smallest AI solution that fixes it, with a person still in charge of the decisions that matter.</p>
       <div class="actions">
         <a class="btn primary" href="#work">See the work</a>
         <a class="btn ghost" href="#contact">Say hello</a>
+        <a class="btn ghost" href="Carla_Procopio_Resume_Web.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
       </div>
       <div class="chips-row" aria-label="A few things about me">
         <span class="sticker">Former hospice therapist</span>
         <span class="sticker">Product strategy</span>
         <span class="sticker">Discovery and PRDs</span>
+      </div>
+      <div class="game" id="game" hidden>
+        <div class="g-head"><strong>Play PM: ship an idea</strong><span class="g-count"></span></div>
+        <ol class="g-track" aria-hidden="true"><li>Problem</li><li>Validate</li><li>Prototype</li><li>Roadmap</li></ol>
+        <div class="g-body">
+          <p class="g-q" tabindex="-1"></p>
+          <div class="g-opts"></div>
+          <p class="g-msg" role="status"></p>
+          <button type="button" class="g-next" hidden></button>
+        </div>
       </div>
     </div>
     <div class="portrait-col">
@@ -678,7 +761,6 @@ footer{padding:28px 0 44px;font-size:14px;color:var(--ink-2)}
       <li class="stop"><i aria-hidden="true"></i><span class="yr">2023</span><span class="what">Product manager, EdTech</span></li>
       <li class="stop"><i aria-hidden="true"></i><span class="yr">2024</span><span class="what">Product manager, Google through Cognizant</span></li>
     </ol>
-    <figure class="about-fig rv"><div class="avatar" id="avatar" role="img" aria-label="Illustrated portrait of Carla, whose eyes follow your cursor"><img src="av-still.webp" alt="" width="804" height="540"><span class="av-eye l"><img src="iris-L.webp" alt="" width="70" height="70"></span><span class="av-eye r"><img src="iris-R.webp" alt="" width="68" height="68"></span></div></figure>
     <div class="about-grid">
       <div>
         <p>I started my career as a hospice therapist, designing personalized care for patients and managing their care plans. It taught me to read people, and one lesson I still use every day: almost everything people say is a symptom of a deeper need.</p>
@@ -740,6 +822,7 @@ footer{padding:28px 0 44px;font-size:14px;color:var(--ink-2)}
     <div class="actions">
       <a class="btn primary" href="mailto:procopiocarla.pm@gmail.com">procopiocarla.pm@gmail.com</a>
       <a class="btn" href="https://www.linkedin.com/in/carlaj-72/" rel="noopener" target="_blank">LinkedIn</a>
+      <a class="btn" href="Carla_Procopio_Resume_Web.pdf" rel="noopener" target="_blank">Resume (PDF)</a>
     </div>
   </div>
 </section>
@@ -753,35 +836,106 @@ footer{padding:28px 0 44px;font-size:14px;color:var(--ink-2)}
 (function(){
   var els=[].slice.call(document.querySelectorAll('.rv'));
   if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.05});
+  var seen=false;
+  var io=new IntersectionObserver(function(es){seen=true;es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.05});
   els.forEach(function(e){io.observe(e)});
   // safety: never leave content hidden
-  setTimeout(function(){els.forEach(function(e){e.classList.add('in')})},4000);
+  setTimeout(function(){if(!seen)els.forEach(function(e){e.classList.add('in')})},4000);
+  window.addEventListener('beforeprint',function(){els.forEach(function(e){e.classList.add('in')})});
 })();
 </script>
 <script>
 (function(){
-  var av=document.getElementById('avatar'); if(!av) return;
-  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var eyes=[].map.call(av.querySelectorAll('.av-eye'),function(el){return {el:el,img:el.querySelector('img'),box:el.classList.contains('l')?70:68}});
-  var MX=5,MY=2.6; // max iris travel in source px
-  var tx=0,ty=0,x=0,y=0,last=0,t0=performance.now(),visible=true;
-  function clamp(v){return Math.max(-1,Math.min(1,v))}
-  if('IntersectionObserver' in window) new IntersectionObserver(function(es){visible=es[0].isIntersecting}).observe(av);
-  window.addEventListener('pointermove',function(e){
-    if(e.pointerType&&e.pointerType!=='mouse') return;
-    var r=av.getBoundingClientRect(), cx=r.left+r.width*.5, cy=r.top+r.height*.38;
-    tx=clamp((e.clientX-cx)/(innerWidth*.35)); ty=clamp((e.clientY-cy)/(innerHeight*.35)); last=performance.now();
-  },{passive:true});
-  function frame(now){
-    if(visible){
-      if(now-last>3500){ var t=(now-t0)/1000; tx=Math.sin(t*.6)*.45; ty=Math.sin(t*.45+1)*.2; }
-      x+=(tx-x)*.18; y+=(ty-y)*.18;
-      eyes.forEach(function(o){ o.img.style.transform='translate('+(x*MX/o.box*100).toFixed(2)+'%,'+(y*MY/o.box*100).toFixed(2)+'%)'; });
-    }
-    requestAnimationFrame(frame);
+  var head=document.querySelector('header.top'); var bar=document.createElement('span');
+  bar.className='progress'; bar.setAttribute('aria-hidden','true'); head.appendChild(bar);
+  var links=[].slice.call(document.querySelectorAll('nav a[href^="#"]'));
+  var marks=[['work','#work'],['case-1','#work'],['case-2','#work'],['case-3','#work'],['concept','#work'],['about','#about'],['contact','#contact']];
+  var queued=false;
+  function update(){
+    queued=false;
+    var max=document.documentElement.scrollHeight-innerHeight;
+    bar.style.transform='scaleX('+(max>0?Math.min(1,scrollY/max):0)+')';
+    var cur='';
+    marks.forEach(function(m){var el=document.getElementById(m[0]); if(el&&el.getBoundingClientRect().top<innerHeight*.4)cur=m[1]});
+    if(max>0&&scrollY>=max-4)cur='#contact';
+    links.forEach(function(a){var on=a.getAttribute('href')===cur; a.classList.toggle('on',on); if(on)a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current')});
   }
-  requestAnimationFrame(frame);
+  function ask(){if(!queued){queued=true;requestAnimationFrame(update)}}
+  addEventListener('scroll',ask,{passive:true}); addEventListener('resize',ask); update();
+})();
+</script>
+<script>
+(function(){
+  var els=[].slice.call(document.querySelectorAll('.case-head,.job,.contact .wrap'));
+  function show(e){e.classList.add('seen')}
+  if(!('IntersectionObserver' in window)){els.forEach(show);return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){show(x.target);io.unobserve(x.target)}})},{threshold:.15});
+  els.forEach(function(e){io.observe(e)});
+  addEventListener('beforeprint',function(){els.forEach(show)});
+})();
+</script>
+<script>
+(function(){
+  var g=document.getElementById('game'); if(!g) return;
+  var rounds=[
+    {q:'A user says: "I need an export button." What do you do first?',
+     a:[['Add it to the backlog','Logged, but you still don\'t know what problem it solves.'],
+        ['Ask what they do with the export',"Yes. The request is a clue. The job behind it is the problem.",1],
+        ['Build the button','Fast! But you may have built the wrong thing.']]},
+    {q:'You think you found the problem. How do you check it?',
+     a:[['Watch a few users do the task',"Yes. What people do tells you more than what you hope.",1],
+        ['Ask your team if they like the idea','Your team is lovely. Your team is not the user.'],
+        ['Write a 20-page spec','A very thorough document about an untested guess.']]},
+    {q:'What is the cheapest way to test your solution?',
+     a:[['Build the whole product','Months later you find out. Expensive lesson.'],
+        ['Announce a launch date','Now you have a deadline and no evidence.'],
+        ['Put a rough prototype in front of users',"Yes. Rough is fine. You're buying answers.",1]]},
+    {q:'It works. Now everyone wants everything. What goes first?',
+     a:[['The loudest request','Volume is not the same as value.'],
+        ['The biggest user impact for the effort',"Yes. Impact against effort, with a reason you can explain.",1],
+        ['The shiniest feature','Sparkly. Also not a priority.']]}
+  ];
+  var $=function(c){return g.querySelector(c)},q=$('.g-q'),o=$('.g-opts'),m=$('.g-msg'),n=$('.g-next'),c=$('.g-count'),body=$('.g-body'),steps=g.querySelectorAll('.g-track li');
+  var i=0,first=0,missed=false;
+  function track(){steps.forEach(function(s,k){s.className=k<i?'done':k===i?'now':''})}
+  function enter(focus){body.classList.remove('in'); void body.offsetWidth; body.classList.add('in'); if(focus) q.focus({preventScroll:true})}
+  function show(focus){
+    var r=rounds[i]; missed=false; track(); c.textContent='Step '+(i+1)+' of '+rounds.length;
+    q.textContent=r.q; o.textContent=''; m.textContent=''; n.hidden=true;
+    r.a.forEach(function(a){
+      var b=document.createElement('button'); b.type='button'; b.textContent=a[0];
+      b.onclick=function(){
+        m.textContent=a[1];
+        if(!a[2]){missed=true; b.classList.add('wrong'); b.disabled=true; q.focus({preventScroll:true}); return}
+        if(!missed) first++;
+        b.classList.add('right'); o.querySelectorAll('button').forEach(function(x){x.disabled=true});
+        steps[i].className='done';
+        n.textContent=i<rounds.length-1?'Next step':'Ship it'; n.hidden=false; n.focus({preventScroll:true});
+      };
+      o.appendChild(b);
+    });
+    enter(focus);
+  }
+  function confetti(){
+    if(matchMedia('(prefers-reduced-motion:reduce)').matches||!g.animate) return;
+    var col=['var(--terra)','var(--gold)','var(--sage)','var(--ink)'];
+    for(var k=0;k<36;k++){(function(k){
+      var e=document.createElement('i'); e.className='g-bit'; e.style.background=col[k%4]; e.setAttribute('aria-hidden','true'); g.appendChild(e);
+      var x=(Math.random()-.5)*g.offsetWidth*.85, y=-40-Math.random()*130;
+      e.animate([{transform:'translate(0,0)',opacity:1},{transform:'translate('+x*.7+'px,'+y+'px) rotate(200deg)',opacity:1,offset:.45},{transform:'translate('+x+'px,'+(y+200)+'px) rotate(420deg)',opacity:0}],{duration:1100+Math.random()*500,easing:'cubic-bezier(.23,.8,.5,1)'}).onfinish=function(){e.remove()};
+    })(k)}
+  }
+  function finish(){
+    i=rounds.length; track(); c.textContent='Shipped';
+    q.textContent='Shipped! \uD83D\uDE80'; o.textContent='';
+    m.textContent='You got '+first+' of '+rounds.length+' on the first try. Problem, validate, prototype, roadmap.';
+    n.textContent='Play again'; n.hidden=false; enter(true); confetti();
+  }
+  n.onclick=function(){
+    if(i>=rounds.length){i=0; first=0; show(true); return}
+    if(i===rounds.length-1) finish(); else {i++; show(true)}
+  };
+  g.hidden=false; show(false);
 })();
 </script>
 </body>
