@@ -376,6 +376,9 @@ nav a.on{background:var(--gold-soft);color:var(--ink)}
 }
 
 /* hero game */
+.g-series{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.g-series button{min-height:32px;padding:6px 11px;font:600 12px/1 var(--sans);color:var(--ink-2);background:var(--white);border:1.5px solid var(--ink);border-radius:999px;cursor:pointer}
+.g-series button[aria-pressed="true"]{background:var(--ink);color:var(--white)}
 .game{position:relative;margin:28px 0 0;padding:16px;background:var(--white);border:2px solid var(--ink);border-radius:20px;box-shadow:5px 5px 0 var(--ink);font-family:var(--sans)}
 .g-head{display:flex;justify-content:space-between;gap:10px;align-items:baseline;font-size:15px}
 .g-count{font-size:12px;color:var(--ink-2)}
@@ -444,6 +447,7 @@ nav a.cv{margin-left:6px;border:1.5px solid var(--ink);color:var(--ink);font-wei
       </div>
       <div class="game" id="game" hidden>
         <div class="g-head"><strong>Play PM: ship an idea</strong><span class="g-count"></span></div>
+        <div class="g-series" role="group" aria-label="Choose a question series"></div>
         <ol class="g-track" aria-hidden="true"><li>Problem</li><li>Validate</li><li>Prototype</li><li>Roadmap</li></ol>
         <div class="g-body">
           <p class="g-q" tabindex="-1"></p>
@@ -878,24 +882,394 @@ nav a.cv{margin-left:6px;border:1.5px solid var(--ink);color:var(--ink);font-wei
 <script>
 (function(){
   var g=document.getElementById('game'); if(!g) return;
-  var rounds=[
-    {q:'A user says: "I need an export button." What do you do first?',
-     a:[['Add it to the backlog','Logged, but you still don\'t know what problem it solves.'],
-        ['Ask what they do with the export',"Yes. The request is a clue. The job behind it is the problem.",1],
-        ['Build the button','Fast! But you may have built the wrong thing.']]},
-    {q:'You think you found the problem. How do you check it?',
-     a:[['Watch a few users do the task',"Yes. What people do tells you more than what you hope.",1],
-        ['Ask your team if they like the idea','Your team is lovely. Your team is not the user.'],
-        ['Write a 20-page spec','A very thorough document about an untested guess.']]},
-    {q:'What is the cheapest way to test your solution?',
-     a:[['Build the whole product','Months later you find out. Expensive lesson.'],
-        ['Announce a launch date','Now you have a deadline and no evidence.'],
-        ['Put a rough prototype in front of users',"Yes. Rough is fine. You're buying answers.",1]]},
-    {q:'It works. Now everyone wants everything. What goes first?',
-     a:[['The loudest request','Volume is not the same as value.'],
-        ['The biggest user impact for the effort',"Yes. Impact against effort, with a reason you can explain.",1],
-        ['The shiniest feature','Sparkly. Also not a priority.']]}
-  ];
+  var series=[
+ {
+  "name": "Fintech",
+  "rounds": [
+   {
+    "q": "Users keep abandoning the bank-linking step. What do you do first?",
+    "a": [
+     [
+      "Redesign the screen",
+      "A prettier screen may hide the same problem."
+     ],
+     [
+      "Find where and why they drop off",
+      "Yes. Check the funnel, then ask people what stopped them.",
+      1
+     ],
+     [
+      "Offer a sign-up bonus",
+      "You may be paying people to hit the same wall."
+     ]
+    ]
+   },
+   {
+    "q": "You suspect people do not trust the step. How do you check?",
+    "a": [
+     [
+      "Watch new users try it and think aloud",
+      "Yes. Hesitation shows up before anyone reports it.",
+      1
+     ],
+     [
+      "Ask the team if it looks secure",
+      "The team already trusts it. They built it."
+     ],
+     [
+      "Add more lock icons",
+      "That is a guess wearing a padlock."
+     ]
+    ]
+   },
+   {
+    "q": "You want to test an AI fraud flag. What is the safe first version?",
+    "a": [
+     [
+      "Let it block payments for everyone",
+      "One false alarm on rent day and trust is gone."
+     ],
+     [
+      "Announce it, then build it",
+      "A promise is not a test."
+     ],
+     [
+      "Run it silently and compare it with current reviews",
+      "Yes. You learn how often it is wrong before anyone is affected.",
+      1
+     ]
+    ]
+   },
+   {
+    "q": "What goes on the roadmap first?",
+    "a": [
+     [
+      "Rewards animations",
+      "Fun, but nobody loses money without them."
+     ],
+     [
+      "A way for users to fix a wrong flag",
+      "Yes. With money, recovering from mistakes comes early.",
+      1
+     ],
+     [
+      "Dark mode",
+      "Lovely. Not first."
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Healthcare",
+  "rounds": [
+   {
+    "q": "Nurses say a new form is slowing them down. What do you do first?",
+    "a": [
+     [
+      "Add an AI autofill button",
+      "You picked a solution before seeing the problem."
+     ],
+     [
+      "Send a training video",
+      "Maybe they know how to use it and it is still slow."
+     ],
+     [
+      "Shadow a shift and see where time goes",
+      "Yes. The slow part may not be the form at all.",
+      1
+     ]
+    ]
+   },
+   {
+    "q": "You think duplicate typing is the problem. How do you check?",
+    "a": [
+     [
+      "Time the task and count repeated fields",
+      "Yes. Now you have a baseline to improve on.",
+      1
+     ],
+     [
+      "Ask a manager who does not use it",
+      "Ask the people whose hands are on the keyboard."
+     ],
+     [
+      "Assume yes and start building",
+      "Confidence is not evidence."
+     ]
+    ]
+   },
+   {
+    "q": "How do you try an AI-drafted summary?",
+    "a": [
+     [
+      "Send drafts straight to patient records",
+      "Nobody checked them. That is a serious risk."
+     ],
+     [
+      "Test on made-up cases, with clinicians reviewing",
+      "Yes. Learn where it fails before real patients are involved.",
+      1
+     ],
+     [
+      "Launch it in every clinic at once",
+      "Big launch, big blast radius."
+     ]
+    ]
+   },
+   {
+    "q": "Testing is done. What goes first?",
+    "a": [
+     [
+      "Easy review, editing and source links",
+      "Yes. The clinician stays in charge and can check the work.",
+      1
+     ],
+     [
+      "Auto-send to save clicks",
+      "Saving a click is not worth skipping the check."
+     ],
+     [
+      "A new color theme",
+      "Calming, but not the priority."
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Internal workflows",
+  "rounds": [
+   {
+    "q": "A team asks for a dashboard. What do you ask first?",
+    "a": [
+     [
+      "Which chart colors they like",
+      "Important someday. Not today."
+     ],
+     [
+      "What decision they need to make with it",
+      "Yes. A dashboard nobody acts on is wallpaper.",
+      1
+     ],
+     [
+      "How soon they need it",
+      "You still do not know what \"it\" should do."
+     ]
+    ]
+   },
+   {
+    "q": "Requests get lost between two teams. How do you check why?",
+    "a": [
+     [
+      "Trace a few real requests end to end",
+      "Yes. Real tickets show where the handoff breaks.",
+      1
+     ],
+     [
+      "Read the official process doc",
+      "That is how it should work, not always how it does."
+     ],
+     [
+      "Vote on it in a meeting",
+      "A show of hands is not a root cause."
+     ]
+    ]
+   },
+   {
+    "q": "What is the cheapest first fix to try?",
+    "a": [
+     [
+      "Buy a new platform",
+      "Expensive way to move the same mess."
+     ],
+     [
+      "Build a custom tool for six months",
+      "Long wait to learn if you were right."
+     ],
+     [
+      "A shared intake form with one owner",
+      "Yes. No code needed to learn if it helps.",
+      1
+     ]
+    ]
+   },
+   {
+    "q": "The pilot works. What goes next?",
+    "a": [
+     [
+      "Add every field anyone asked for",
+      "And now nobody fills it in."
+     ],
+     [
+      "Automate the step that still costs the most time",
+      "Yes. Spend effort where the pain is measured.",
+      1
+     ],
+     [
+      "Roll out with no training",
+      "Good luck to everyone involved."
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "E-commerce",
+  "rounds": [
+   {
+    "q": "Cart abandonment went up. What do you do first?",
+    "a": [
+     [
+      "Email everyone a discount",
+      "You may give away margin and miss the bug."
+     ],
+     [
+      "Check which step, device and date it changed",
+      "Yes. Narrow it down before guessing why.",
+      1
+     ],
+     [
+      "Rebuild checkout",
+      "That is a very big answer to an unknown question."
+     ]
+    ]
+   },
+   {
+    "q": "You think surprise shipping costs are the cause. How do you check?",
+    "a": [
+     [
+      "Ask your most loyal customers",
+      "They stayed. You need to hear from those who left."
+     ],
+     [
+      "Copy a competitor",
+      "Their customers, their problem."
+     ],
+     [
+      "A/B test showing the cost earlier",
+      "Yes. Compare real behavior, one change at a time.",
+      1
+     ]
+    ]
+   },
+   {
+    "q": "You want to try size recommendations. What is version one?",
+    "a": [
+     [
+      "A simple suggestion on one product line",
+      "Yes. Small scope, quick answer.",
+      1
+     ],
+     [
+      "AI styling for the whole catalog",
+      "Ambitious. Also months before you learn anything."
+     ],
+     [
+      "A new mobile app",
+      "Nobody asked for a second place to get the size wrong."
+     ]
+    ]
+   },
+   {
+    "q": "Which metric keeps the roadmap honest?",
+    "a": [
+     [
+      "Clicks on the size button",
+      "Clicks do not mean the shirt fits."
+     ],
+     [
+      "Completed orders that are not returned",
+      "Yes. A sale that comes back is not a win.",
+      1
+     ],
+     [
+      "Features shipped",
+      "Busy is not the same as better."
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Travel",
+  "rounds": [
+   {
+    "q": "Travelers call support after flight changes. What do you do first?",
+    "a": [
+     [
+      "Sort the calls by what people needed",
+      "Yes. Find the biggest reason before picking a fix.",
+      1
+     ],
+     [
+      "Hide the phone number",
+      "Fewer calls, angrier travelers."
+     ],
+     [
+      "Add a chatbot",
+      "Maybe, once you know what it has to solve."
+     ]
+    ]
+   },
+   {
+    "q": "Most need rebooking options. How do you check an app flow would help?",
+    "a": [
+     [
+      "Survey people who have never had a delay",
+      "Calm, rested guesses will not tell you much."
+     ],
+     [
+      "Walk recent callers through a mock-up",
+      "Yes. They remember the stress and what they needed.",
+      1
+     ],
+     [
+      "Ask whether the team likes it",
+      "Liking it is not using it at gate B12."
+     ]
+    ]
+   },
+   {
+    "q": "What is a good first prototype?",
+    "a": [
+     [
+      "Full booking engine",
+      "That is the finished product, not a test."
+     ],
+     [
+      "A launch video",
+      "Great trailer, no movie."
+     ],
+     [
+      "Clickable screens for one common delay case",
+      "Yes. One real situation teaches you a lot.",
+      1
+     ]
+    ]
+   },
+   {
+    "q": "What goes on the roadmap first?",
+    "a": [
+     [
+      "Trip mood boards",
+      "Cute, but your traveler is stranded."
+     ],
+     [
+      "A clear path to a human when options fail",
+      "Yes. Plan for the moment the happy path breaks.",
+      1
+     ],
+     [
+      "Confetti on rebooking",
+      "Read the room."
+     ]
+    ]
+   }
+  ]
+ }
+];
+  var rounds=series[0].rounds;
   var $=function(c){return g.querySelector(c)},q=$('.g-q'),o=$('.g-opts'),m=$('.g-msg'),n=$('.g-next'),c=$('.g-count'),body=$('.g-body'),steps=g.querySelectorAll('.g-track li');
   var i=0,first=0,missed=false;
   function track(){steps.forEach(function(s,k){s.className=k<i?'done':k===i?'now':''})}
@@ -936,6 +1310,16 @@ nav a.cv{margin-left:6px;border:1.5px solid var(--ink);color:var(--ink);font-wei
     if(i>=rounds.length){i=0; first=0; show(true); return}
     if(i===rounds.length-1) finish(); else {i++; show(true)}
   };
+  var picks=$('.g-series');
+  series.forEach(function(set,k){
+    var b=document.createElement('button'); b.type='button'; b.textContent=set.name; b.setAttribute('aria-pressed',k===0);
+    b.onclick=function(){
+      rounds=set.rounds; i=0; first=0; g.querySelectorAll('.g-bit').forEach(function(e){e.remove()});
+      picks.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+      show(false);
+    };
+    picks.appendChild(b);
+  });
   g.hidden=false; show(false);
 })();
 </script>
