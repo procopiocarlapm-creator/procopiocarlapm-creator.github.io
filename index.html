@@ -308,6 +308,28 @@ footer{padding:28px 0 44px;font-size:14px;color:var(--ink-2)}
 .av-eye img{inset:auto;left:0;top:0;will-change:transform}
 .av-eye.l{left:36.474%;top:35.972%;width:6.53%;-webkit-mask-image:url(eyemask-L.webp);mask-image:url(eyemask-L.webp)}
 .av-eye.r{left:50.466%;top:33.75%;width:6.343%;-webkit-mask-image:url(eyemask-R.webp);mask-image:url(eyemask-R.webp)}
+
+/* polish pass */
+.nw{white-space:nowrap}
+.hero h1{font-size:clamp(36px,5.4vw,66px)}
+@media (max-width:380px){.hero h1{font-size:32px}}
+.jobs,.job,.stop{align-content:start}
+.about .job .when,.about .edu h3,.about .eyebrow{color:#96361f}
+.snaps{max-width:880px}
+.snaps h3{font:500 28px/1.2 var(--serif)}
+.avatar{width:min(440px,100%)}
+@media (max-width:860px){.portrait-col{width:min(54%,220px);margin-bottom:28px}.note{font-size:20px;padding:6px 10px}}
+.card{position:relative}
+.card a.more::after{content:"";position:absolute;inset:0}
+.spark{animation:none}
+.mark .head{animation:none}
+@media (hover:hover){.mark:hover .head{animation:sway .9s ease-in-out infinite}}
+@media (hover:none){.btn:hover,.card:hover,.concept-strip:hover{transform:none}.btn:hover{box-shadow:none}.card:hover{box-shadow:6px 6px 0 var(--ink)}}
+.btn{transition:transform .16s cubic-bezier(.23,1,.32,1),box-shadow .2s,background .2s}
+.btn:active{transform:scale(.97);box-shadow:none}
+.card:active{transform:scale(.99)}
+@media (prefers-reduced-motion:reduce){.mark .head,.mark:hover .head{animation:none}.btn{transition:none}.btn:active,.card:active{transform:none}}
+.measures{margin:14px 0 0;padding-left:1.2em;list-style:disc;display:grid;gap:8px}
 </style>
 </head>
 <body>
@@ -335,7 +357,7 @@ footer{padding:28px 0 44px;font-size:14px;color:var(--ink-2)}
   <div class="hero-grid">
     <div>
       <span class="hello"><b aria-hidden="true"></b>Hi, I'm Carla. I'm a product manager.</span>
-      <h1>I build human-in-the-loop AI for work that <em>can't afford a miss.<svg viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9 C 40 1, 70 13, 110 6 S 190 2, 230 8 S 280 10, 298 4" fill="none" stroke="#f2b134" stroke-width="5" stroke-linecap="round"/></svg></em></h1>
+      <h1>I build <span class="nw">human-in-the-loop</span> AI for work that <em>can't afford a miss.<svg viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9 C 40 1, 70 13, 110 6 S 190 2, 230 8 S 280 10, 298 4" fill="none" stroke="#f2b134" stroke-width="5" stroke-linecap="round"/></svg></em></h1>
       <p class="lede">I start with the person doing the work, find the real problem, and build the smallest AI solution that fixes it, with a person still in charge of the decisions that matter.</p>
       <div class="actions">
         <a class="btn primary" href="#work">See the work</a>
@@ -475,6 +497,17 @@ footer{padding:28px 0 44px;font-size:14px;color:var(--ink-2)}
         <h3>Outcome</h3>
         <p>After seeing the prototype, the client moved forward to the proposal stage with Google, and contracts were being signed. The pitch and prototype were then rolled out as a reusable template. The design aims to let QA engineers spend their time on urgent tickets instead of last-minute scrambles.</p>
       </div>
+      <div class="rv">
+        <h3>How I'd measure it</h3>
+        <p><em>Proposed targets, not measured results. I'd set the final numbers with the QA team.</em></p>
+        <ul class="measures">
+          <li><b>Catch the known cases:</b> before launch, flag every reportable case in a test set of past emails.</li>
+          <li><b>See them fast:</b> a QA engineer reviews each flag within one work day of the email arriving.</li>
+          <li><b>Keep the workload manageable:</b> at least 1 in 4 flags needs real action.</li>
+          <li><b>File on time:</b> no late reports, compared with the 12 months before.</li>
+          <li><b>Check for misses:</b> run it beside the current process first, then keep spot-checking unflagged emails.</li>
+        </ul>
+      </div>
       <p class="pull rv">My first workflow and UI were too prescriptive. An engineer on the project proposed a better approach, and I adopted it. Now I bring engineers in earlier, define the problem and the outcome, and trust the team with the how.</p>
     </div>
   </div>
@@ -510,7 +543,7 @@ footer{padding:28px 0 44px;font-size:14px;color:var(--ink-2)}
         <h4>Prove it is feasible before the pitch</h4>
         <p>Business leads needed to know the idea could be built today. Having the client's own engineers check the flow, and confirm it was possible, made the story believable.</p>
       </div>
-      <p class="pull rv">In an art-of-the-possible pitch, research makes the story credible and a feasibility check makes it believable.</p>
+      <p class="pull rv">In an early concept pitch, research makes the story credible and a feasibility check makes it believable.</p>
     </div>
   </div>
 </div>
@@ -651,7 +684,7 @@ footer{padding:28px 0 44px;font-size:14px;color:var(--ink-2)}
         <p>I started my career as a hospice therapist, designing personalized care for patients and managing their care plans. It taught me to read people, and one lesson I still use every day: almost everything people say is a symptom of a deeper need.</p>
         <p class="pull rv">There is always more to uncover.</p>
         <p>That mindset carried me through my pivot, especially the ambiguous stretches. During COVID, I realized my life as a therapist had to change, so I went looking for a more creative path and tried design. I loved it, but I wanted a voice in the decisions behind the product. I did not only want to help people through their problems. I wanted to build the tools that solve them.</p>
-        <p>Today I'm a product manager at Cognizant, working on complex AI projects for Google. My job is to make AI easy to understand and buyable, and to help sales teams close more deals. One day I'm turning AI complexity into a strategy an enterprise client can say yes to. The next, I'm with engineering and design, making sure our tools are ethical and reliable. I was first asked to help make pitch decks look better, and I built digital and video solutions that tackle the problem itself.</p>
+        <p>Today I'm a product manager at Cognizant, working on complex AI projects for Google. My job is to make AI easy to understand and easy to buy, and to help sales teams close more deals. One day I'm turning AI complexity into a strategy an enterprise client can say yes to. The next, I'm with engineering and design, making sure our tools are ethical and reliable. I was first asked to help make pitch decks look better, and I built digital and video solutions that tackle the problem itself.</p>
         <p>I am a little obsessed with one thing: as we automate more of the world, the person should stay at the center, so the technology feels intuitive and trustworthy. That is why I like building human-in-the-loop tools that help people make better decisions with AI.</p>
         <div class="edu">
           <h3>Education</h3>
