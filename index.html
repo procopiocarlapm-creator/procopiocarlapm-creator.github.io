@@ -46,6 +46,7 @@ nav a:hover{background:var(--gold-soft);color:var(--ink)}
 /* hero */
 .hero{position:relative;padding-block:clamp(40px,7vw,96px) clamp(48px,7vw,88px)}
 .hero-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,64px);align-items:center}
+@media (min-width:861px){.hero-grid{align-items:start}.portrait-col{margin-top:56px}}
 @media (max-width:860px){.hero-grid{grid-template-columns:1fr}.portrait-col{order:-1;justify-self:center;width:min(78%,320px);margin-bottom:34px}}
 .mark i{position:relative;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
 .mark:hover i{transform:scale(1.1) rotate(-6deg)}
@@ -402,6 +403,8 @@ nav a.on{background:var(--gold-soft);color:var(--ink)}
   @keyframes g-shake{25%{translate:-6px 0}75%{translate:6px 0}}
 }
 @media (max-width:360px){nav a{padding:10px 7px}.top-in{gap:6px}}
+nav a.cv{margin-left:6px;border:1.5px solid var(--ink);color:var(--ink);font-weight:600}
+@media (max-width:520px){nav li:has(a[href*="linkedin"]){display:none}}
 </style>
 </head>
 <body>
@@ -417,6 +420,7 @@ nav a.on{background:var(--gold-soft);color:var(--ink)}
         <li><a href="#about">About</a></li>
         <li><a href="#contact">Contact</a></li>
         <li><a href="https://www.linkedin.com/in/carlaj-72/" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)">LinkedIn</a></li>
+        <li><a class="cv" href="Carla_Procopio_Resume_Web.pdf" target="_blank" rel="noopener">Resume</a></li>
       </ul>
     </nav>
   </div>
@@ -433,13 +437,9 @@ nav a.on{background:var(--gold-soft);color:var(--ink)}
       <p class="lede">I start with the person doing the work, find the real problem, and build the smallest AI solution that fixes it, with a person still in charge of the decisions that matter.</p>
       <div class="actions">
         <a class="btn primary" href="#work">See the work</a>
-        <a class="btn ghost" href="#contact">Say hello</a>
-        <a class="btn ghost" href="Carla_Procopio_Resume_Web.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
       </div>
       <div class="chips-row" aria-label="A few things about me">
         <span class="sticker">Former hospice therapist</span>
-        <span class="sticker">Product strategy</span>
-        <span class="sticker">Discovery and PRDs</span>
       </div>
       <div class="game" id="game" hidden>
         <div class="g-head"><strong>Play PM: ship an idea</strong><span class="g-count"></span></div>
